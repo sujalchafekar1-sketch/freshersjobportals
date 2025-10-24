@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freshers Job Portal - Auth</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">FreshJobPro</div>
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+    <main class="container">
+        <div class="form-container">
+            <h2>Welcome to FreshJobPro</h2>
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" id="signup-tab">Sign Up</button>
+                <button class="auth-tab-btn" id="login-tab">Login</button>
+            </div>
+            
+            <!-- Signup Form -->
+            <form id="signup-form" class="form-section active">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" required>
+                    <span class="error" id="name-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" required>
+                    <span class="error" id="email-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="signup-mobile">Mobile Number (10 digits)</label>
+                    <input type="tel" id="signup-mobile" pattern="[0-9]{10}" maxlength="10" required>
+                    <span class="error" id="mobile-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password (Min 8 characters)</label>
+                    <input type="password" id="signup-password" minlength="8" required>
+                    <span class="error" id="password-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <input type="password" id="signup-confirm" required>
+                    <span class="error" id="confirm-error"></span>
+                </div>
+                <button type="submit" class="submit-btn">Sign Up & Verify OTP</button>
+                <div class="link-text">
+                    Already have an account? <a href="#" onclick="switchTab('login')">Login here</a>
+                </div>
+            </form>
+
+            <!-- Login Form -->
+            <form id="login-form" class="form-section">
+                <div class="form-group">
+                    <label for="login-mobile">Mobile Number (10 digits)</label>
+                    <input type="tel" id="login-mobile" pattern="[0-9]{10}" maxlength="10" required>
+                    <span class="error" id="login-mobile-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                    <span class="error" id="login-password-error"></span>
+                </div>
+                <button type="submit" class="submit-btn">Login & Verify OTP</button>
+                <div class="link-text">
+                    New user? <a href="#" onclick="switchTab('signup')">Sign up here</a>
+                </div>
+            </form>
+        </div>
+    </main>
+    <script>
+        // Users storage (simple array in localStorage)
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+
+        // Tab switching (FIXED: Added event listener for buttons)
+        function switchTab(tab) {
+            document.querySelectorAll('.form-section').forEach(form => form.classList.remove('active'));
+            document.querySelectorAll('.auth-tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            if (tab === 'signup') {
+                document.getElementById('signup-form').classList.add('active');
+                document.getElementById('signup-tab').classList.add('active');
+            } else {
+                document.getElementById('login-form').classList.add('active');
+                document.getElementById('login-tab').classList.add('active');
+            }
+        }
+
+        // Add click listeners to tabs
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('signup-tab').addEventListener('click', () => switchTab('signup'));
+            document.getElementById('login-tab').addEventListener('click', () => switchTab('login'));
+            // Default to signup
+            switchTab('signup');
+        });
+
+        // Validation functions
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function validateMobile(mobile) {
+            return /^\d{10}$/.test(mobile);
+        }
+
+        function showError(elementId, message) {
+            const errorEl = document.getElementById(elementId);
+            errorEl.textContent = message;
+            errorEl.style.color = 'red';
+            errorEl.style.fontSize = '0.8em';
+        }
+
+        function clearError(elementId) {
+            document.getElementById(elementId).textContent = '';
+        }
+
+        // UPDATED: Generate random 4-digit OTP (1000 to 9999)
+        function generateOTP() {
+            return Math.floor(1000 + Math.random() * 9000).toString();
+        }
+
+        // UPDATED: Verify OTP via alert/prompt - Now for 4-digit OTP
+        function verifyOTP(expectedOTP, userMobile) {
+            alert(`OTP sent to ${userMobile}!\nYour OTP is: ${expectedOTP}`); // UPDATED: Show OTP for simulation
+            const enteredOTP = prompt('Enter the 4-digit OTP:');
+            return enteredOTP === expectedOTP;
+        }
+
+        // Signup handler
+        document.getElementById('signup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Clear previous errors
+            ['name-error', 'email-error', 'mobile-error', 'password-error', 'confirm-error'].forEach(clearError);
+            
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const mobile = document.getElementById('signup-mobile').value.trim();
+            const password = document.getElementById('signup-password').value;
+            const confirm = document.getElementById('signup-confirm').value;
+            
+            let valid = true;
+            
+            if (!name) {
+                showError('name-error', 'Full name is required.');
+                valid = false;
+            }
+            if (!validateEmail(email)) {
+                showError('email-error', 'Valid email is required.');
+                valid = false;
+            }
+            if (!validateMobile(mobile)) {
+                showError('mobile-error', '10-digit mobile number is required.');
+                valid = false;
+            }
+            if (password.length < 8) {
+                showError('password-error', 'Password must be at least 8 characters.');
+                valid = false;
+            }
+            if (password !== confirm) {
+                showError('confirm-error', 'Passwords do not match.');
+                valid = false;
+            }
+            
+            // Check if user already exists
+            if (users.find(u => u.mobile === mobile || u.email === email)) {
+                alert('User with this mobile or email already exists.');
+                return;
+            }
+            
+            if (valid) {
+                const otp = generateOTP();
+                if (verifyOTP(otp, mobile)) {
+                    // Store user
+                    const newUser = { name, email, mobile, password };
+                    users.push(newUser);
+                    localStorage.setItem('users', JSON.stringify(users));
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('currentUser', JSON.stringify(newUser));
+                    alert('Signup successful! Redirecting to home...');
+                    window.location.href = 'index.html';
+                } else {
+                    alert('Invalid OTP. Please try again.');
+                }
+            }
+        });
+
+        // Login handler
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Clear previous errors
+            ['login-mobile-error', 'login-password-error'].forEach(clearError);
+            
+            const mobile = document.getElementById('login-mobile').value.trim();
+            const password = document.getElementById('login-password').value;
+            
+            let valid = true;
+            
+            if (!validateMobile(mobile)) {
+                showError('login-mobile-error', '10-digit mobile number is required.');
+                valid = false;
+            }
+            
+            if (!password) {
+                showError('login-password-error', 'Password is required.');
+                valid = false;
+            }
+            
+            if (valid) {
+                const user = users.find(u => u.mobile === mobile && u.password === password);
+                if (user) {
+                    const otp = generateOTP();
+                    if (verifyOTP(otp, mobile)) {
+                        localStorage.setItem('isLoggedIn', 'true');
+                        localStorage.setItem('currentUser', JSON.stringify(user));
+                        alert('Login successful! Redirecting to home...');
+                        window.location.href = 'index.html';
+                    } else {
+                        alert('Invalid OTP. Please try again.');
+                    }
+                } else {
+                    alert('Invalid mobile or password.');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

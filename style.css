@@ -1,0 +1,308 @@
+/* General Reset and Base Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f9f9;
+    color: #333;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* Header and Navigation */
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    background-color: #f4f9f9;
+    color: #333;
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+nav a:hover {
+    background-color: #34495e;
+}
+
+/* Search Bar */
+.search-bar {
+    margin: 30px 0;
+}
+
+#job-search {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+}
+
+/* Job Tabs */
+.job-tabs {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    border: none;
+    background-color: #ecf0f1;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 1em;
+    transition: background-color 0.3s, color 0.3s;
+    margin-right: 10px;
+}
+
+.tab-btn.active {
+    background-color: #3498db;
+    color: white;
+    font-weight: bold;
+}
+
+/* Job List (Grid Layout) */
+.job-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Job Card Style */
+.job-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    transition: transform 0.2s;
+}
+
+.job-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Company Info */
+.company-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.company-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.job-card h3 {
+    margin: 0 0 5px 0;
+    color: #2980b9;
+}
+
+/* Styles for location and salary tags */
+.job-meta {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.location-tag, .salary-tag {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: bold;
+}
+
+.location-tag {
+    background-color: #e8f5e9; /* Light Green */
+    color: #27ae60;
+}
+
+.salary-tag {
+    background-color: #e3f2fd; /* Light Blue */
+    color: #2980b9;
+}
+
+/* FIXED: Style for Salary tags that contain "Approx." (via JS-added class) */
+.salary-tag.approx-salary {
+    background-color: #f5b7b1 !important;
+    color: #c0392b !important; /* Light red/pink */
+}
+
+.job-details {
+    margin-bottom: 15px;
+    font-size: 0.9em;
+    color: #7f8c8d;
+}
+
+.apply-btn {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #2ecc71;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.apply-btn:hover {
+    background-color: #27ae60;
+}
+
+/* Styles for Auth/Apply Forms */
+.form-container {
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.form-container h2 {
+    text-align: center;
+    color: #3498db;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #2980b9;
+}
+
+/* Toggle Switch and Form Management (for auth.html) */
+.auth-tabs {
+    display: flex;
+    justify-content: space-around;
+    padding: 5px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.auth-tab-btn {
+    flex-grow: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    color: #333;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.3s;
+}
+
+.auth-tab-btn.active {
+    background-color: #3498db;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Hide forms that aren't active */
+.form-section {
+    display: none;
+}
+
+.form-section.active {
+    display: block;
+}
+
+.forgot-password, .link-text {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9em;
+}
+
+.forgot-password a, .link-text a {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Error Styles for Auth Validation */
+.error {
+    display: block;
+    margin-top: 5px;
+    color: red;
+    font-size: 0.8em;
+}
+
+/* VISUAL DIFFERENTIATION FOR GOVT/PSU JOBS (data-category="gov") */
+/* 1. Style for all Non-Tech/Govt Job Cards (Subtle differentiation) */
+.job-card[data-category="nontech"],
+.job-card[data-category="gov"] {
+    border-left: 5px solid #bdc3c7;
+}
+
+/* 2. Style for Government/PSU Job Cards (More prominent differentiation) */
+.job-card[data-category="gov"] {
+    border: 1px solid #3498db;
+    background-color: #f7fbff; /* Very light blue background */
+}
+
+/* 3. Style for the Apply Button on PSU/Govt Jobs */
+.job-card[data-category="gov"] .apply-btn {
+    background-color: #3498db;
+}
+
+.job-card[data-category="gov"] .apply-btn:hover {
+    background-color: #2980b9;
+}

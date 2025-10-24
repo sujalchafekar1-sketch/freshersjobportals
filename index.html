@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freshers Job Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">FreshJobPro</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </nav>
+    </header>
+    <main class="container">
+        <h1>Find Your First Job</h1>
+        <div class="search-bar">
+            <input type="text" id="job-search" placeholder="Search by job title, company, or location...">
+        </div>
+        <div class="job-tabs">
+            <button class="tab-btn active" data-category="latest">Latest Jobs</button>
+            <button class="tab-btn" data-category="wfh">Work From Home</button>
+            <button class="tab-btn" data-category="office">Office Jobs</button>
+            <button class="tab-btn" data-category="nontech">Non-Tech Roles</button>
+            <button class="tab-btn" data-category="gov">Government/PSU</button>
+        </div>
+        <div class="job-list" id="job-container"></div>
+    </main>
+    <script src="script.js"></script>
+</body>

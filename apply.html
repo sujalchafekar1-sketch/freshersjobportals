@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freshers Job Portal - Apply</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">FreshJobPro</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </nav>
+    </header>
+    <main class="container">
+        <div class="form-container">
+            <h2>Submit Your Job Application</h2>
+            <form id="application-form">
+                <div class="form-group">
+                    <label for="app-name">Full Name</label>
+                    <input type="text" id="app-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="app-email">Email Address</label>
+                    <input type="email" id="app-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="app-mobile">Mobile Number</label>
+                    <input type="tel" id="app-mobile" required>
+                </div>
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" min="18" max="60" required>
+                </div>
+                <div class="form-group">
+                    <label for="birthdate">Date of Birth</label>
+                    <input type="date" id="birthdate" required>
+                </div>
+                <div class="form-group">
+                    <label for="resume">Upload Resume (PDF/Word)</label>
+                    <input type="file" id="resume" accept=".pdf,.doc,.docx" required>
+                </div>
+                <button type="submit" class="submit-btn">Submit Application</button>
+            </form>
+        </div>
+    </main>
+    <script>
+        // NEW: LOGOUT FUNCTION (Duplicated from script.js for apply.html)
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('currentUser');
+            alert('Logged out successfully!');
+            window.location.href = 'auth.html';
+        }
+
+        // Helper: Validate DOB/Age vs. Oct 09, 2025
+        function validateDOB(birthdate, ageInput) {
+            const today = new Date('2025-10-09');
+            const dob = new Date(birthdate);
+            const age = today.getFullYear() - dob.getFullYear();
+            const monthDiff = today.getMonth() - dob.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+                age--;
+            }
+            return age >= 18 && age === parseInt(ageInput) && dob < today;
+        }
+
+        document.getElementById('application-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const name = document.getElementById('app-name').value;
+            const email = document.getElementById('app-email').value;
+            const mobile = document.getElementById('app-mobile').value;
+            const age = document.getElementById('age').value;
+            const birthdate = document.getElementById('birthdate').value;
+            const resumeFile = document.getElementById('resume').files[0];
+            const resumeName = resumeFile ? resumeFile.name : 'No file';
+            if (!validateDOB(birthdate, age)) {
+                alert('Age must match DOB (18+ as of October 09, 2025).');
+                return;
+            }
+            // FIXED: Parse jobid from URL query param
+            const urlParams = new URLSearchParams(window.location.search);
+            const jobId = urlParams.get('jobid') || 'Unknown';
+            // Display confirmation alert with job-specific info, including resume
+            alert(`Application for Job ID: ${jobId} submitted by ${name}!\nWe have received your details:\nEmail: ${email}\nMobile: ${mobile}\nAge: ${age}\nBirthdate: ${birthdate}\nResume: ${resumeName} (Upload successful)\nThank you for applying. We will contact you shortly.`);
+            // Redirect back to the home page after submission
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>
